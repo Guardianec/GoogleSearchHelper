@@ -1,0 +1,11 @@
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\liblibloading-52b26f4b715a9127.rmeta: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\changelog.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\mod.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\windows\mod.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\util.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\error.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\safe.rs
+
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\libloading-52b26f4b715a9127.d: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\changelog.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\mod.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\windows\mod.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\util.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\error.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\safe.rs
+
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\lib.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\changelog.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\mod.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\os\windows\mod.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\util.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\error.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\libloading-0.8.5\src\safe.rs:

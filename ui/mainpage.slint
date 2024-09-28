@@ -1,0 +1,20 @@
+import { SearchHelper } from "searchhelper.slint";
+import { SideBar } from "sidebar.slint";
+
+
+export component App inherits Window {
+    width:800px;
+    height:800px;
+    title: @tr("Google Search Helper");
+    background: #008888;
+
+    HorizontalLayout {
+        sidebar:= SideBar{
+            title: @tr("Google Search Helper");
+            model: [@tr("Main" => "SearchHelper") ,@tr("Main" => "Tutorial"), @tr("Main" => "Settings")];
+        }
+
+        if(sidebar.current-item == 0) : SearchHelper{}
+    }
+
+}

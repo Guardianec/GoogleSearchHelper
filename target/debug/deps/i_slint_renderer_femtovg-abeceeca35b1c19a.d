@@ -1,0 +1,9 @@
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\libi_slint_renderer_femtovg-abeceeca35b1c19a.rmeta: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\fonts.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\images.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\itemrenderer.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\README.md
+
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\i_slint_renderer_femtovg-abeceeca35b1c19a.d: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\fonts.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\images.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\itemrenderer.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\README.md
+
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\lib.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\fonts.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\images.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\itemrenderer.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-renderer-femtovg-1.8.0\README.md:
