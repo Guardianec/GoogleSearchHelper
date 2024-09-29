@@ -1,10 +1,26 @@
 slint::include_modules!();
 
 use slint::{Model, VecModel};
-use std::rc::Rc;
+use std::{fmt::format, rc::Rc};
 
+fn main() -> Result<(), slint::PlatformError> {
+    let app = App::new()?;
+    let ui_handle = app.as_weak();
 
-fn main() {
-    let app = App::new().unwrap();
-    app.run().unwrap();
+    app.on_add_to_text_area(move |existing_string, new_string|{
+
+        let app = ui_handle.unwrap();
+        match new_string.to_string().as_str(){
+            "/Clearsearch/"=> {
+                let result = format!("");
+                app.set_textarea(result.into());
+            },
+            _ => {
+                let result = format!("{} {}",existing_string, new_string);
+                app.set_textarea(result.into());
+            }
+        }
+    });
+    app.run()
 }
+

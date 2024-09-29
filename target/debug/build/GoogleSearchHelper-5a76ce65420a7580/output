@@ -1,6 +1,6 @@
-cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\searchhelper.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\sidebar.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui/mainpage.slint
+cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy-link.svg
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy.png
 cargo:rerun-if-env-changed=SLINT_STYLE
 cargo:rerun-if-env-changed=SLINT_FONT_SIZES

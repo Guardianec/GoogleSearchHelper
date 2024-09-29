@@ -1,20 +1,288 @@
-import { SearchHelper } from "searchhelper.slint";
+import { Palette } from "std-widgets.slint";
 import { SideBar } from "sidebar.slint";
+import { Button, TextEdit, CheckBox } from "std-widgets.slint";
+import { LineEdit ,StandardButton, Button, CheckBox, ComboBox, HorizontalBox, DatePickerPopup, TextEdit } from "std-widgets.slint";
 
 
 export component App inherits Window {
-    width:800px;
+    width:900px;
     height:800px;
     title: @tr("Google Search Helper");
-    background: #008888;
+    background: Palette.selection-background;
+    callback add_to_text_area(string, string);
+    in-out property <string> textarea:"";
 
     HorizontalLayout {
         sidebar:= SideBar{
             title: @tr("Google Search Helper");
             model: [@tr("Main" => "SearchHelper") ,@tr("Main" => "Tutorial"), @tr("Main" => "Settings")];
         }
+        /*a:= TextEdit {
+            text: textarea;
+            width: 200px;
+            height: 200px;
+        }
+        b:= TextEdit{
+            text: "";
+            width: 200px;
+            height: 200px;
+        }*/
+        /*CheckBox {
+            y:20px;
+            toggled => {add_to_text_area(textarea, "b.text")}
+        }*/
 
-        if(sidebar.current-item == 0) : SearchHelper{}
+        if(sidebar.current-item == 0) : Rectangle{
+            Rectangle {
+                width:700px;
+                height: 30px;
+                Rectangle {
+                    Text {
+                        y:-50px;
+                        text: "Your Normal Search";
+                        font-size: 30px;
+                    }
+                    searchtext:=LineEdit {
+                        width: parent.width;
+                        placeholder-text: "Search Field";
+                        horizontal-alignment: center;
+                        text: "";
+                    }
+                    Button {
+                        text: "ADD TO GENERATE FIELD";
+                        y:50px;
+                        width: 200px;
+                        height: 50px;
+                        clicked => {add_to_text_area(textarea, searchtext.text)}
+                    }
+                    y:-300px;
+                    width: 500px;
+                }
+                
+                Rectangle {
+                    y:-20px;
+                    border-radius: 10px;
+                    width: 500px;
+                    height: 50px;
+                    Text {
+                        text: "Your Search Generator";
+                        font-size: 30px;
+                        y:-60px;
+                    }
+                    HorizontalLayout {
+                        x:-100px;
+                        Button {
+                            width: 100px;
+                            height: 50px;
+                            text: "Clear";
+                            clicked => {add_to_text_area(textarea, "/Clearsearch/")}
+                        }
+                        search:= TextEdit {
+                            font-size: 18px;
+                            width: parent.width;
+                            height: 50px;
+                            horizontal-alignment: TextHorizontalAlignment.center;
+                            text: textarea;
+                            visible: true;
+                            placeholder-text: "Your Generated Search Text";
+                        }
+                        Button {
+                            icon: @image-url("../icons/copy.png");
+                            width: 50px;
+                            colorize-icon: true;
+                            height:50px;
+                            y: 1px;
+                            clicked => {add_to_text_area(textarea, "1")}
+                        }
+                        Button {
+                            icon: @image-url("../icons/copy-link.svg");
+                            width: 50px;
+                            colorize-icon: true;
+                            height:50px;
+                            y: 1px;
+                        }
+                    }
+                    
+                }
+            
+                VerticalLayout {
+                    width: 500px;
+                    y:50px;
+                    HorizontalLayout {
+                        Text {
+                            font-size: 15px;
+                            text: "Type of the search:";
+                            color: Palette.alternate-foreground;
+                        }
+                        filetype:=ComboBox {
+                            width: 80px;
+                            y: -3px;
+                            height: 30px;
+                            model: ["Normal", "pdf", "png", "JPEG"];
+                            selected => {add_to_text_area(textarea, filetype.current-value)}
+                        }
+                    }
+            
+                    HorizontalLayout {
+                        Text {
+                            y:10px;
+                            font-size: 15px;
+                            text: "Search as definition:";
+                            
+                        }
+                        CheckBox {
+                            width: 80px;
+                            y: 6px;
+                            height: 30px;
+                        }
+                    }
+            
+                    HorizontalLayout {
+                        Text {
+                            y:20px;
+                            font-size: 15px;
+                            text: "Particular website:";
+                            
+                        }
+                        Rectangle {
+                            height: 20px;
+                            width: 200px;
+                            y:20px;
+                            border-radius: 2px;
+                            site:= LineEdit {
+                                width: parent.width;
+                                font-size: 14px;
+                                height: 30px;
+                                text: "";
+                                placeholder-text: "None";
+                            }
+                            CheckBox {
+                                width: 50px;
+                                height: 50px;
+                                x:-30px;
+                                toggled => {add_to_text_area(textarea, "site:"+site.text)}
+                            }
+                        }
+                        
+                    }
+            
+                    HorizontalLayout {
+                        Text {
+                            y:40px;
+                            font-size: 15px;
+                            text: "Particular word in the title:";
+                            
+                        }
+                        Rectangle {
+                            height: 20px;
+                            width: 200px;
+                            y:40px;
+                            border-radius: 2px;
+                            titleword:= LineEdit {
+                                width: parent.width;
+                                font-size: 14px;
+                                height: 30px;
+                                text: "";
+                                placeholder-text: "None";
+                            }
+                            CheckBox {
+                                width: 50px;
+                                height: 50px;
+                                x:-30px;
+                                toggled => {add_to_text_area(textarea, "intitle:"+titleword.text)}
+                            }
+                        }
+                    }
+            
+                    HorizontalLayout {
+                        Text {
+                            y:60px;
+                            font-size: 15px;
+                            text: "Particular word in the context:";
+                        }
+                        Rectangle {
+                            height: 20px;
+                            width: 200px;
+                            y:60px;
+                            border-radius: 2px;
+                            contextword:=LineEdit {
+                                width: parent.width;
+                                font-size: 14px;
+                                height: 30px;
+                                text: "";
+                                placeholder-text: "None";
+                            }
+                            CheckBox {
+                                width: 50px;
+                                height: 50px;
+                                x:-30px;
+                                toggled => {add_to_text_area(textarea, "intext:"+contextword.text)}
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        Text {
+                            y:80px;
+                            font-size: 15px;
+                            text: "Search as location:";
+                            
+                        }
+                        CheckBox {
+                            width: 80px;
+                            y: 80px;
+                            height: 30px;
+                        }
+                    }
+                    HorizontalLayout {
+                        Text {
+                            y:90px;
+                            font-size: 15px;
+                            text: "Results found before date:";
+                        }
+                        Rectangle {
+                            height: 20px;
+                            width: 100px;
+                            y:90px;
+                            border-radius: 2px;
+                            Button {
+                                width: 100px;
+                                height: 30px;
+                                text: @tr("YYYY.MM.DD");
+                                clicked => {
+                                    date-picker.show();
+                                }
+                            }
+                        }
+                    }
+            
+                    HorizontalLayout {
+                        Text {
+                            y:110px;
+                            font-size: 15px;
+                            text: "Results found after date:";
+                        }
+                        Rectangle {
+                            height: 20px;
+                            width: 100px;
+                            y:110px;
+                            border-radius: 2px;
+                            Button {
+                                width: 100px;
+                                height: 30px;
+                                text: @tr("YYYY.MM.DD");
+                                clicked => {
+                                    date-picker.show();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    date-picker:=DatePickerPopup{
+        x: (root.width - self.width)/2;
+        y: (root.height - self.height)/2;
     }
 
 }
