@@ -2,6 +2,7 @@ slint::include_modules!();
 
 use slint::{Model, VecModel};
 use std::{fmt::format, rc::Rc};
+use slint::{RgbaColor};
 
 fn main() -> Result<(), slint::PlatformError> {
     let app = App::new()?;
@@ -21,6 +22,11 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         }
     });
+    let mut style = app.get_style_index(); 
+    let mut bg_color = app.get_bg();
+    if style == 1{
+        app.set_bg(RgbaColor{red:37, green:150, blue:190, alpha:255}.into());
+    }
     app.run()
 }
 
