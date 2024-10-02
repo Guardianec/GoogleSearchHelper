@@ -1,3 +1,4 @@
 fn main(){
-    slint_build::compile("ui/mainpage.slint").unwrap();
+    let config = slint_build::CompilerConfiguration::new().with_style("fluent".into());
+    slint_build::compile_with_config("ui/mainpage.slint",config).unwrap();
 }

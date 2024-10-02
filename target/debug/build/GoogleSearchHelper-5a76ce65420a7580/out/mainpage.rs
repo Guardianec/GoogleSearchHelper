@@ -24043,6 +24043,19 @@
                 ) . apply_pin (_self) , & self_rc , move | self_rc | {
                      let _self = self_rc . as_pin_ref () ;
                      ({
+                         let r#tmp_FluentFontSettings_274_title = {
+                             let mut the_struct = r#TextStyle :: default () ;
+                             the_struct . r#font_size = 2.1532f64 as _ ;
+                             the_struct . r#font_weight = (600f64 as i32) as _ ;
+                             the_struct }
+                         ;
+                         ;
+                         let r#tmp_FluentPalette_270_accent_background = slint :: Brush :: SolidColor (if InnerFluentPalette_270 :: FIELD_OFFSETS . r#dark_color_scheme . apply_pin (_self . globals . get () . unwrap () . global_FluentPalette_270 . as_ref ()) . get () {
+                             (sp :: Color :: from_argb_encoded (4284534271f64 as u32)) as _ }
+                         else {
+                             sp :: Color :: from_argb_encoded (4278214584f64 as u32) }
+                        ) ;
+                         ;
                          let r#tmp_FluentPalette_270_foreground = slint :: Brush :: SolidColor (if InnerFluentPalette_270 :: FIELD_OFFSETS . r#dark_color_scheme . apply_pin (_self . globals . get () . unwrap () . global_FluentPalette_270 . as_ref ()) . get () {
                              (sp :: Color :: from_argb_encoded (4294967295f64 as u32)) as _ }
                          else {
@@ -24055,29 +24068,16 @@
                              sp :: Color :: from_argb_encoded (4278190080f64 as u32) }
                         ) ;
                          ;
-                         let r#tmp_FluentPalette_270_accent_background = slint :: Brush :: SolidColor (if InnerFluentPalette_270 :: FIELD_OFFSETS . r#dark_color_scheme . apply_pin (_self . globals . get () . unwrap () . global_FluentPalette_270 . as_ref ()) . get () {
-                             (sp :: Color :: from_argb_encoded (4284534271f64 as u32)) as _ }
-                         else {
-                             sp :: Color :: from_argb_encoded (4278214584f64 as u32) }
-                        ) ;
-                         ;
-                         let r#tmp_FluentFontSettings_273_body = {
+                         let r#tmp_FluentFontSettings_274_body = {
                              let mut the_struct = r#TextStyle :: default () ;
                              the_struct . r#font_size = 1.0766f64 as _ ;
                              the_struct . r#font_weight = (400f64 as i32) as _ ;
                              the_struct }
                          ;
                          ;
-                         let r#tmp_FluentFontSettings_273_body_strong = {
+                         let r#tmp_FluentFontSettings_274_body_strong = {
                              let mut the_struct = r#TextStyle :: default () ;
                              the_struct . r#font_size = 1.0766f64 as _ ;
-                             the_struct . r#font_weight = (600f64 as i32) as _ ;
-                             the_struct }
-                         ;
-                         ;
-                         let r#tmp_FluentFontSettings_273_title = {
-                             let mut the_struct = r#TextStyle :: default () ;
-                             the_struct . r#font_size = 2.1532f64 as _ ;
                              the_struct . r#font_weight = (600f64 as i32) as _ ;
                              the_struct }
                          ;
@@ -24089,15 +24089,15 @@
                              else {
                                  sp :: Color :: from_argb_encoded (1929379840f64 as u32) }
                             ) as _ ;
-                             the_struct . r#calendar_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_8 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
+                             the_struct . r#calendar_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_9 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
                              the_struct . r#calendar_style = {
                                  let mut the_struct = r#CalendarStyle :: default () ;
                                  the_struct . r#delegate_style = {
                                      let mut the_struct = r#CalendarDelegateStyle :: default () ;
                                      the_struct . r#background_selected = r#tmp_FluentPalette_270_accent_background . clone () as _ ;
                                      the_struct . r#border_color_today = r#tmp_FluentPalette_270_accent_background . clone () as _ ;
-                                     the_struct . r#font_size = (((r#tmp_FluentFontSettings_273_body_strong . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
-                                     the_struct . r#font_weight = (r#tmp_FluentFontSettings_273_body_strong . clone ()) . r#font_weight as _ ;
+                                     the_struct . r#font_size = (((r#tmp_FluentFontSettings_274_body_strong . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
+                                     the_struct . r#font_weight = (r#tmp_FluentFontSettings_274_body_strong . clone ()) . r#font_weight as _ ;
                                      the_struct . r#foreground = r#tmp_FluentPalette_270_foreground . clone () as _ ;
                                      the_struct . r#foreground_selected = slint :: Brush :: SolidColor (if InnerFluentPalette_270 :: FIELD_OFFSETS . r#dark_color_scheme . apply_pin (_self . globals . get () . unwrap () . global_FluentPalette_270 . as_ref ()) . get () {
                                          (sp :: Color :: from_argb_encoded (4278190080f64 as u32)) as _ }
@@ -24119,8 +24119,8 @@
                              as _ ;
                              the_struct . r#current_day_style = {
                                  let mut the_struct = r#ColoredTextStyle :: default () ;
-                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_273_title . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
-                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_273_title . clone ()) . r#font_weight as _ ;
+                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_274_title . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
+                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_274_title . clone ()) . r#font_weight as _ ;
                                  the_struct . r#foreground = r#tmp_FluentPalette_270_foreground . clone () as _ ;
                                  the_struct }
                              as _ ;
@@ -24133,13 +24133,13 @@
                                  the_struct . r#state_brush = r#tmp_FluentPalette_270_state . clone () as _ ;
                                  the_struct }
                              as _ ;
-                             the_struct . r#input_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_9 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
+                             the_struct . r#input_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_8 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
                              the_struct . r#next_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_10 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
                              the_struct . r#previous_icon = sp :: load_image_from_embedded_data (SLINT_EMBEDDED_RESOURCE_11 . into () , sp :: Slice :: from_slice (b"svg")) as _ ;
                              the_struct . r#selection_button_style = {
                                  let mut the_struct = r#SelectionButtonStyle :: default () ;
-                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_273_body . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
-                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_273_body . clone ()) . r#font_weight as _ ;
+                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_274_body . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
+                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_274_body . clone ()) . r#font_weight as _ ;
                                  the_struct . r#foreground = r#tmp_FluentPalette_270_foreground . clone () as _ ;
                                  the_struct . r#icon_size = 8f64 as _ ;
                                  the_struct . r#state_brush = r#tmp_FluentPalette_270_state . clone () as _ ;
@@ -24147,8 +24147,8 @@
                              as _ ;
                              the_struct . r#title_style = {
                                  let mut the_struct = r#ColoredTextStyle :: default () ;
-                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_273_body . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
-                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_273_body . clone ()) . r#font_weight as _ ;
+                                 the_struct . r#font_size = (((r#tmp_FluentFontSettings_274_body . clone ()) . r#font_size as f64) * (sp :: WindowInner :: from_pub ((& _self . globals . get () . unwrap () . window_adapter_impl ()) . window ()) . window_item () . unwrap () . as_pin_ref () . default_font_size () . get () as f64)) as _ ;
+                                 the_struct . r#font_weight = (r#tmp_FluentFontSettings_274_body . clone ()) . r#font_weight as _ ;
                                  the_struct . r#foreground = r#tmp_FluentPalette_270_foreground . clone () as _ ;
                                  the_struct }
                              as _ ;
@@ -33743,18 +33743,18 @@
          fn maybe_window_adapter_impl (& self) -> sp :: Option < sp :: Rc < dyn sp :: WindowAdapter >> {
              self . window_adapter . get () . cloned () }
          }
-     static SLINT_EMBEDDED_RESOURCE_3 : & 'static [u8] = b"<svg width=\"6\" height=\"8\" viewBox=\"0 0 6 8\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0 4C0 3.75521 0.0572917 3.52604 0.171875 3.3125C0.286458 3.09635 0.44401 2.91927 0.644531 2.78125L4.42969 0.179687C4.51823 0.119792 4.60807 0.0755208 4.69922 0.046875C4.79036 0.015625 4.89062 0 5 0C5.13542 0 5.26432 0.0260417 5.38672 0.078125C5.50911 0.130208 5.61458 0.201823 5.70312 0.292969C5.79427 0.38151 5.86589 0.485677 5.91797 0.605469C5.97266 0.72526 6 0.854167 6 0.992187L6 7.00781C6 7.14583 5.97266 7.27474 5.91797 7.39453C5.86589 7.51432 5.79427 7.61979 5.70313 7.71094C5.61458 7.79948 5.50911 7.86979 5.38672 7.92187C5.26432 7.97396 5.13542 8 5 8C4.79427 8 4.60417 7.9401 4.42969 7.82031L0.644531 5.21875C0.44401 5.08073 0.286458 4.90495 0.171875 4.69141C0.0572917 4.47526 0 4.24479 0 4Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_10 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z\"/>\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_8 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z\"/>\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_6 : & 'static [u8] = :: core :: include_bytes ! ("E:\\Документи\\GitHub\\GoogleSearchHelper\\icons\\copy.png") ;
+     static SLINT_EMBEDDED_RESOURCE_9 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"M360-300q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z\"/>\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_2 : & 'static [u8] = b"<svg width=\"8\" height=\"6\" viewBox=\"0 0 8 6\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0 1C0 0.864583 0.0260417 0.735677 0.078125 0.613281C0.130208 0.490885 0.200521 0.385417 0.289062 0.296875C0.380208 0.205729 0.485677 0.134115 0.605469 0.0820312C0.72526 0.0273438 0.854167 0 0.992188 0H7.01172C7.14714 0 7.27474 0.0260417 7.39453 0.078125C7.51693 0.130208 7.6224 0.201823 7.71094 0.292969C7.79948 0.384115 7.86979 0.490885 7.92188 0.613281C7.97396 0.733073 8 0.860677 8 0.996094C8 1.10547 7.98438 1.20573 7.95312 1.29688C7.92448 1.38802 7.88021 1.47917 7.82031 1.57031L5.21875 5.35547C5.08073 5.55599 4.90365 5.71354 4.6875 5.82812C4.47396 5.94271 4.24479 6 4 6C3.75521 6 3.52474 5.94271 3.30859 5.82812C3.09505 5.71354 2.91927 5.55599 2.78125 5.35547L0.179688 1.57031C0.119792 1.48177 0.0742188 1.39193 0.0429688 1.30078C0.0143229 1.20964 0 1.10938 0 1Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
      static SLINT_EMBEDDED_RESOURCE_4 : & 'static [u8] = b"<svg width=\"8\" height=\"6\" viewBox=\"0 0 8 6\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0.992188 6C0.854167 6 0.72526 5.97396 0.605469 5.92188C0.485677 5.86719 0.380208 5.79557 0.289062 5.70703C0.200521 5.61589 0.130208 5.51042 0.078125 5.39062C0.0260417 5.26823 0 5.13802 0 5C0 4.89062 0.0143229 4.79036 0.0429688 4.69922C0.0742188 4.60807 0.119792 4.51823 0.179688 4.42969L2.78125 0.644531C2.84896 0.545573 2.92839 0.458333 3.01953 0.382812C3.11068 0.307292 3.20833 0.244792 3.3125 0.195312C3.41927 0.143229 3.53125 0.104167 3.64844 0.078125C3.76562 0.0520833 3.88281 0.0390625 4 0.0390625C4.11719 0.0390625 4.23438 0.0520833 4.35156 0.078125C4.46875 0.104167 4.57943 0.143229 4.68359 0.195312C4.79036 0.244792 4.88932 0.307292 4.98047 0.382812C5.07161 0.458333 5.15104 0.545573 5.21875 0.644531L7.82031 4.42969C7.88021 4.51823 7.92448 4.60807 7.95312 4.69922C7.98438 4.79036 8 4.89062 8 5C8 5.13802 7.97396 5.26823 7.92188 5.39062C7.86979 5.51042 7.79948 5.61589 7.71094 5.70703C7.6224 5.79557 7.51693 5.86719 7.39453 5.92188C7.27474 5.97396 7.14714 6 7.01172 6H0.992188Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_5 : & 'static [u8] = b"<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M11.8527 0.645818C12.0484 0.840732 12.0489 1.15731 11.854 1.35292L6.38902 6.83741C6.17408 7.05312 5.82477 7.05312 5.60982 6.83741L0.14484 1.35292C-0.0500734 1.15731 -0.0495088 0.840731 0.1461 0.645817C0.34171 0.450903 0.658292 0.451467 0.853206 0.647077L5.99942 5.81166L11.1456 0.647077C11.3406 0.451468 11.6571 0.450904 11.8527 0.645818Z\" fill=\"white\" fill-opacity=\"0.786\" />\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_9 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z\"/>\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_7 : & 'static [u8] = :: core :: include_bytes ! ("E:\\Документи\\GitHub\\GoogleSearchHelper\\icons\\copy-link.svg") ;
      static SLINT_EMBEDDED_RESOURCE_11 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z\"/>\n</svg>\n" ;
      static SLINT_EMBEDDED_RESOURCE_0 : & 'static [u8] = b"<svg width=\"11\" height=\"8\" viewBox=\"0 0 11 8\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0.00195312 3.99805C0.00195312 3.86133 0.0507812 3.74414 0.148438 3.64648C0.246094 3.54883 0.363281 3.5 0.5 3.5C0.636719 3.5 0.753906 3.54883 0.851562 3.64648L3.5 6.29492L9.14844 0.646484C9.24609 0.548828 9.36328 0.5 9.5 0.5C9.57031 0.5 9.63477 0.513672 9.69336 0.541016C9.75586 0.564453 9.80859 0.599609 9.85156 0.646484C9.89844 0.689453 9.93555 0.742187 9.96289 0.804688C9.99023 0.863281 10.0039 0.927734 10.0039 0.998047C10.0039 1.13477 9.95312 1.25391 9.85156 1.35547L3.85156 7.35547C3.75391 7.45312 3.63672 7.50195 3.5 7.50195C3.36328 7.50195 3.24609 7.45312 3.14844 7.35547L0.148438 4.35547C0.0507812 4.25781 0.00195312 4.13867 0.00195312 3.99805Z\" fill=\"white\"/>\n</svg>\n" ;
+     static SLINT_EMBEDDED_RESOURCE_5 : & 'static [u8] = b"<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M11.8527 0.645818C12.0484 0.840732 12.0489 1.15731 11.854 1.35292L6.38902 6.83741C6.17408 7.05312 5.82477 7.05312 5.60982 6.83741L0.14484 1.35292C-0.0500734 1.15731 -0.0495088 0.840731 0.1461 0.645817C0.34171 0.450903 0.658292 0.451467 0.853206 0.647077L5.99942 5.81166L11.1456 0.647077C11.3406 0.451468 11.6571 0.450904 11.8527 0.645818Z\" fill=\"white\" fill-opacity=\"0.786\" />\n</svg>\n" ;
      static SLINT_EMBEDDED_RESOURCE_1 : & 'static [u8] = b"<svg width=\"6\" height=\"8\" viewBox=\"0 0 6 8\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0 7.00781L0 0.992187C0 0.854167 0.0260417 0.72526 0.078125 0.605469C0.132812 0.485677 0.204427 0.38151 0.292969 0.292969C0.384115 0.201823 0.489583 0.130208 0.609375 0.078125C0.731771 0.0260417 0.861979 0 1 0C1.20573 0 1.39583 0.0598958 1.57031 0.179687L5.35547 2.78125C5.55859 2.92187 5.71615 3.09896 5.82813 3.3125C5.94271 3.52604 6 3.75521 6 4C6 4.24479 5.94271 4.47396 5.82813 4.6875C5.71615 4.90104 5.55859 5.07812 5.35547 5.21875L1.57031 7.82031C1.39583 7.9401 1.20573 8 1 8C0.861979 8 0.731771 7.97396 0.609375 7.92188C0.489583 7.86979 0.384115 7.79948 0.292969 7.71094C0.204427 7.61979 0.132813 7.51432 0.078125 7.39453C0.0260417 7.27474 0 7.14583 0 7.00781Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_2 : & 'static [u8] = b"<svg width=\"8\" height=\"6\" viewBox=\"0 0 8 6\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0 1C0 0.864583 0.0260417 0.735677 0.078125 0.613281C0.130208 0.490885 0.200521 0.385417 0.289062 0.296875C0.380208 0.205729 0.485677 0.134115 0.605469 0.0820312C0.72526 0.0273438 0.854167 0 0.992188 0H7.01172C7.14714 0 7.27474 0.0260417 7.39453 0.078125C7.51693 0.130208 7.6224 0.201823 7.71094 0.292969C7.79948 0.384115 7.86979 0.490885 7.92188 0.613281C7.97396 0.733073 8 0.860677 8 0.996094C8 1.10547 7.98438 1.20573 7.95312 1.29688C7.92448 1.38802 7.88021 1.47917 7.82031 1.57031L5.21875 5.35547C5.08073 5.55599 4.90365 5.71354 4.6875 5.82812C4.47396 5.94271 4.24479 6 4 6C3.75521 6 3.52474 5.94271 3.30859 5.82812C3.09505 5.71354 2.91927 5.55599 2.78125 5.35547L0.179688 1.57031C0.119792 1.48177 0.0742188 1.39193 0.0429688 1.30078C0.0143229 1.20964 0 1.10938 0 1Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_10 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z\"/>\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_7 : & 'static [u8] = :: core :: include_bytes ! ("E:\\Документи\\GitHub\\GoogleSearchHelper\\icons\\copy-link.svg") ;
-     static SLINT_EMBEDDED_RESOURCE_8 : & 'static [u8] = b"<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\" width=\"24px\" fill=\"#e8eaed\">\n  <path d=\"M360-300q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z\"/>\n</svg>\n" ;
-     static SLINT_EMBEDDED_RESOURCE_6 : & 'static [u8] = :: core :: include_bytes ! ("E:\\Документи\\GitHub\\GoogleSearchHelper\\icons\\copy.png") ;
+     static SLINT_EMBEDDED_RESOURCE_3 : & 'static [u8] = b"<svg width=\"6\" height=\"8\" viewBox=\"0 0 6 8\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M0 4C0 3.75521 0.0572917 3.52604 0.171875 3.3125C0.286458 3.09635 0.44401 2.91927 0.644531 2.78125L4.42969 0.179687C4.51823 0.119792 4.60807 0.0755208 4.69922 0.046875C4.79036 0.015625 4.89062 0 5 0C5.13542 0 5.26432 0.0260417 5.38672 0.078125C5.50911 0.130208 5.61458 0.201823 5.70312 0.292969C5.79427 0.38151 5.86589 0.485677 5.91797 0.605469C5.97266 0.72526 6 0.854167 6 0.992187L6 7.00781C6 7.14583 5.97266 7.27474 5.91797 7.39453C5.86589 7.51432 5.79427 7.61979 5.70313 7.71094C5.61458 7.79948 5.50911 7.86979 5.38672 7.92187C5.26432 7.97396 5.13542 8 5 8C4.79427 8 4.60417 7.9401 4.42969 7.82031L0.644531 5.21875C0.44401 5.08073 0.286458 4.90495 0.171875 4.69141C0.0572917 4.47526 0 4.24479 0 4Z\" fill=\"white\" fill-opacity=\"0.5442\" />\n</svg>\n" ;
      const _THE_SAME_VERSION_MUST_BE_USED_FOR_THE_COMPILER_AND_THE_RUNTIME : slint :: VersionCheck_1_8_0 = slint :: VersionCheck_1_8_0 ;
      }
  # [allow (unused_imports)] pub use slint_generatedApp :: {
