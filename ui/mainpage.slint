@@ -7,10 +7,12 @@ import { LineEdit ,StandardButton, Button, CheckBox, ComboBox, HorizontalBox, Da
 
 export component App inherits Window {
     callback add_to_text_area(string, string);
+    callback change_style(color, int);
     in-out property <string> textarea:"";
-    in property <color> bg:Palette.selection-background;
+    in-out property <color> bg:Palette.background;
     in property <color> fg:Palette.accent-foreground;
     in property <int> style_index:0;
+    out property <int> name; property <bool> widgets-on:false;
     width:900px;
     height:800px;
     title: @tr("Google Search Helper");
@@ -308,16 +310,45 @@ export component App inherits Window {
                         width: 400px;
                         height: 50px;
                     }
-                    ComboBox {
-                        width: 100px;
-                        height: 30px;
-                        model: ["Normal","Blue","Mint","Strawberry"];
-                        current-index: 0;
+                    Switch {
+                        text: @tr("Enable styles");
+                        height: 50px;
+                        checked <=> widgets-on;
+
+                    }
+                    Button {
+                        width: 150px;
+                        height: 40px;
+                        text: "Set style: NORMAL";
+                        clicked => {bg=Palette.background}
+                        enabled: widgets-on;
+                    }
+                    Button {
+                        width: 150px;
+                        height: 40px;
+                        text: "Set style: BLUE";
+                        clicked => {bg=Palette.selection-background}
+                        enabled: widgets-on;
+                    }
+                    Button {
+                        width: 150px;
+                        height: 40px;
+                        text: "Set style: MINT";
+                        clicked => {bg=#00aca2}
+                        enabled: widgets-on;
+                    }
+                    Button {
+                        width: 150px;
+                        height: 40px;
+                        text: "Set style: STRAWBERRY";
+                        clicked => {bg=#cf505b}
+                        enabled: widgets-on;
                     }
                 }
                 
                 Switch {
                     text: @tr("Dark Mode");
+                    enabled: !widgets-on;
                     checked: Palette.color-scheme == ColorScheme.dark;
                     toggled => {Palette.color-scheme = self.checked ? ColorScheme.dark : ColorScheme.light}
                     y:-375px;
