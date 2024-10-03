@@ -23,19 +23,7 @@ fn main() -> Result<(), slint::PlatformError> {
         }
     });
 
-    /*app.on_change_style(move|color:Color,style:i32|{
-        let app = ui_handle.unwrap();
-        match style {
-            _ => {
-                let result = color;
-                app.set_bg(result.into());
-            }
-        }
-
-    });*/
-    /*if style == 1{
-        app.set_bg(RgbaColor{red:37, green:150, blue:190, alpha:255}.into());
-    }*/
+    
     app.run()
 }
 

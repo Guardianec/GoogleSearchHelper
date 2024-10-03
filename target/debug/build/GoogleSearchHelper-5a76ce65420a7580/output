@@ -1,4 +1,10 @@
+cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\color.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\sidebar.slint
+cargo:warning=Global singleton is implicitly marked for export. This is deprecated and it should be explicitly exported
+cargo:warning= --> E:\Документи\GitHub\GoogleSearchHelper\ui\color.slint:2:1
+cargo:warning=  |
+cargo:warning=2 | global BackColor {
+cargo:warning=  | ^
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui/mainpage.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy.png
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy-link.svg
