@@ -3,29 +3,74 @@ import { SideBar } from "sidebar.slint";
 import { Button, TextEdit, CheckBox,Switch } from "std-widgets.slint";
 import { LineEdit ,StandardButton, Button, CheckBox, ComboBox, HorizontalBox, DatePickerPopup, TextEdit, TabWidget } from "std-widgets.slint";
 import { BackColor } from "color.slint";
-
+export { BackColor }
+export component Pop inherits Window {
+    height: 400px;
+    width: 300px;
+    background: BackColor.bc;
+    callback close();
+    animate background {
+        duration: 250ms;
+    }
+    Text {
+        text: "Select your style:";
+        font-size: 30px;
+        width: 300px;
+        height: 50px;
+        y:0px;
+        x:40px;
+    }
+        dark:= Button {
+            width: 180px;
+            height: 40px;
+            text: "Set style: DARK";
+            clicked => {BackColor.dark_mode()}
+            y:50px;
+        }
+        light:= Button {
+            width: 180px;
+            height: 40px;
+            text: "Set style: LIGHT";
+            clicked => {BackColor.light_mode()}
+            y:100px;
+        }
+        Button {
+            width: 180px;
+            height: 40px;
+            text: "Set style: BLUE";
+            clicked => {BackColor.dark_mode();BackColor.bc=Palette.selection-background;}
+            y:150px;
+        }
+        Button {
+            width: 180px;
+            height: 40px;
+            text: "Set style: MINT";
+            clicked => {BackColor.dark_mode();BackColor.bc=#00aca2;}
+            y:200px;
+        }
+        Button {
+            width: 180px;
+            height: 40px;
+            text: "Set style: STRAWBERRY";
+            clicked => {BackColor.dark_mode();BackColor.bc=#cf505b;}
+            y:250px;
+        }
+        Button {
+            text: "Proceed";
+            y:300px;
+            width: 100px;
+            height: 40px;
+            clicked => {close()}
+        }
+    
+} 
 
 export component App inherits Window {
     callback add_to_text_area(string, string);
-    callback change_style(color, int);
-    callback lightmode(bool);
-    lightmode => {Palette.color-scheme=ColorScheme.light}
     in-out property <string> textarea:"";
-    in-out property <string> unit_textarea:"";
-    in property <int> style_index:0;
-    property <bool> widgets-on:false;
-    in-out property <bool> T:true;
+    property <bool> dwidgets-on:true;
+    property <bool> lwidgets-on:false;
     in-out property <float> op:1;
-    public function light_mode() {
-        Palette.color-scheme=ColorScheme.light;
-        BackColor.bc=Palette.background;
-        T=false;
-    }
-    public function dark_mode() {
-        Palette.color-scheme=ColorScheme.dark;
-        BackColor.bc=Palette.background;
-        T=true;
-    }
     width:900px;
     height:800px;
     title: @tr("Google Search Helper");
@@ -444,6 +489,7 @@ export component App inherits Window {
         if(sidebar.current-item == 2) : Window {
             HorizontalLayout {
                 VerticalLayout {
+                    width: 200px;
                     Text {
                         text: "Current style:";
                         font-size: 30px;
@@ -451,52 +497,77 @@ export component App inherits Window {
                         height: 50px;
                     }
                     Switch {
-                        text: @tr("Enable styles");
+                        text: @tr("Enable dark styles");
                         height: 50px;
-                        checked <=> widgets-on;
-
+                        checked <=> dwidgets-on;
+                        enabled: !lwidgets-on;
                     }
                     dark:= Button {
-                        width: 150px;
+                        width: 180px;
                         height: 40px;
                         text: "Set style: DARK";
-                        clicked => {dark_mode()}
-                        enabled: widgets-on;
-                        checkable: true;
-                        checked: !light.checked;
-                    }
-                    light:= Button {
-                        width: 150px;
-                        height: 40px;
-                        text: "Set style: LIGHT";
-                        clicked => {light_mode()}
-                        enabled: widgets-on;
-                        checkable: true;
-                        checked: !T;
+                        clicked => {BackColor.dark_mode()}
+                        enabled: dwidgets-on;
                     }
                     Button {
-                        width: 150px;
+                        width: 180px;
                         height: 40px;
                         text: "Set style: BLUE";
-                        clicked => {BackColor.bc=Palette.selection-background}
-                        enabled: widgets-on && (dark.checked || light.checked);
+                        clicked => {BackColor.dark_mode();BackColor.bc=Palette.selection-background}
+                        enabled: dwidgets-on;
                     }
                     Button {
-                        width: 150px;
+                        width: 180px;
                         height: 40px;
                         text: "Set style: MINT";
-                        clicked => {BackColor.bc=#00aca2}
-                        enabled: widgets-on && (dark.checked || light.checked);
+                        clicked => {BackColor.dark_mode();BackColor.bc=#00aca2}
+                        enabled: dwidgets-on;
                     }
                     Button {
-                        width: 150px;
+                        width: 180px;
                         height: 40px;
                         text: "Set style: STRAWBERRY";
-                        clicked => {BackColor.bc=#cf505b}
-                        enabled: widgets-on && (dark.checked || light.checked);
+                        clicked => {BackColor.dark_mode();BackColor.bc=#cf505b}
+                        enabled: dwidgets-on;
                     }
                 }
-                
+                VerticalLayout {
+                    y:50px;
+                    Switch {
+                        text: @tr("Enable light styles");
+                        height: 50px;
+                        checked <=> lwidgets-on;
+                        enabled: !dwidgets-on;
+                    }
+                    light:= Button {
+                        width: 180px;
+                        height: 40px;
+                        text: "Set style: LIGHT";
+                        clicked => {BackColor.light_mode()}
+                        enabled: lwidgets-on;
+                    }
+                    Button {
+                        width: 180px;
+                        height: 40px;
+                        text: "Set style: BLUE";
+                        clicked => {BackColor.light_mode();BackColor.bc=Palette.selection-background}
+                        enabled: lwidgets-on;
+                    }
+                    Button {
+                        width: 180px;
+                        height: 40px;
+                        text: "Set style: MINT";
+                        clicked => {BackColor.light_mode();BackColor.bc=#00aca2}
+                        enabled: lwidgets-on;
+                    }
+                    Button {
+                        width: 180px;
+                        height: 40px;
+                        text: "Set style: STRAWBERRY";
+                        clicked => {BackColor.light_mode();BackColor.bc=#cf505b}
+                        enabled: lwidgets-on;
+                    }
+                }
             }
         }
     }

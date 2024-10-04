@@ -1,5 +1,14 @@
 import { Palette } from "std-widgets.slint";
 global BackColor {
     in-out property <color> bc:Palette.background;
+    public function light_mode() {
+        Palette.color-scheme=ColorScheme.light;
+        BackColor.bc=Palette.background;
+    }
+    public function dark_mode() {
+        Palette.color-scheme=ColorScheme.dark;
+        BackColor.bc=Palette.background;
+    }
+    callback change_style(color,color);
 }
 export { BackColor }

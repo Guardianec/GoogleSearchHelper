@@ -1,13 +1,13 @@
 slint::include_modules!();
 
-use slint::{Color, Model, VecModel};
-use std::{fmt::format, rc::Rc};
-use slint::{RgbaColor};
 
 fn main() -> Result<(), slint::PlatformError> {
+    let pop= Pop::new()?;
+    let weak= pop.as_weak();
+    pop.on_close(move || weak.unwrap().window().hide().unwrap());
     let app = App::new()?;
     let ui_handle = app.as_weak();
-
+    
     app.on_add_to_text_area(move |existing_string, new_string|{
 
         let app = ui_handle.unwrap();
@@ -22,8 +22,10 @@ fn main() -> Result<(), slint::PlatformError> {
             }
         }
     });
-
-    
+    /*app.global::<BackColor>().on_change_style(|mut property , color|{
+        property=color;
+    });*/
+    let _ = pop.run();
     app.run()
 }
 
