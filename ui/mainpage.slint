@@ -11,6 +11,7 @@ export component App inherits Window {
     callback lightmode(bool);
     lightmode => {Palette.color-scheme=ColorScheme.light}
     in-out property <string> textarea:"";
+    in-out property <string> unit_textarea:"";
     in property <int> style_index:0;
     property <bool> widgets-on:false;
     in-out property <bool> T:true;
@@ -336,6 +337,106 @@ export component App inherits Window {
                 }
                 Tab{
                     title: @tr("Unit Converter Tab");
+                    Rectangle {
+                    y:200px;
+                    VerticalLayout {
+                        x:20px;
+                        Text {
+                            text: @tr("Enter value and unit");
+                            font-size: 30px;
+                            height: 50px;
+                        }
+                        HorizontalLayout {
+                            value_u:=LineEdit {
+                                placeholder-text: "Value";
+                                width: 200px;
+                                height: 30px;
+                                text: "";
+                            }
+                            unit1:= LineEdit {
+                                placeholder-text: "Unit";
+                                width: 100px;
+                                height: 30px;
+                                text: "";
+                            }
+                        }
+                    }
+                    Text {
+                        text: @tr("TO");
+                        y:50px;
+                        x:360px;
+                        font-size: 20px;
+                    }
+                    VerticalLayout {
+                        x:420px;
+                        Text {
+                            text: @tr("Enter new unit");
+                            font-size: 30px;
+                            height: 50px;
+                        }
+                        unit2:=LineEdit {
+                            placeholder-text: "Unit";
+                            width: 100px;
+                            height: 30px;
+                            text: "";
+                        }
+                    }
+                    Button {
+                        text: @tr("Generate");
+                        y:100px;
+                        width: 200px;
+                        height: 30px;
+                        clicked => {add_to_text_area(textarea,value_u.text+" "+unit1.text+" to "+unit2.text)}
+                    }
+                    Rectangle {
+                        y:200px;
+                        border-radius: 10px;
+                        width: 500px;
+                        height: 50px;
+                        Text {
+                            text: "Your Search Generator";
+                            font-size: 30px;
+                            y:-60px;        
+                        }
+                        HorizontalLayout {
+                            x:-100px;
+                            Button {
+                                width: 100px;
+                                height: 50px;
+                                text: "Clear";
+                                clicked => {add_to_text_area(textarea, "/Clearsearch/")}
+                                opacity: op;
+                            }
+                            search_unit:= LineEdit {
+                                font-size: 18px;
+                                width: parent.width;
+                                height: 50px;
+                                horizontal-alignment: TextHorizontalAlignment.center;
+                                text: textarea;
+                                visible: true;
+                                placeholder-text: "Your Generated Search Text";
+                                opacity: op;
+                            }
+                            Button {
+                                icon: @image-url("../icons/copy.png");
+                                width: 50px;
+                                colorize-icon: true;
+                                height:50px;
+                                y: 1px;
+                                clicked => {search.copy()}
+                                opacity: op;
+                            }
+                            Button {
+                                icon: @image-url("../icons/copy-link.svg");
+                                width: 50px;
+                                colorize-icon: true;
+                                height:50px;
+                                y: 1px;
+                                opacity: op;
+                            }
+                        }
+                        
+                    }}
                 }
             }
             
