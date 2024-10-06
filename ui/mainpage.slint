@@ -4,7 +4,7 @@ import { Button, TextEdit, CheckBox,Switch } from "std-widgets.slint";
 import { LineEdit ,StandardButton, Button, CheckBox, ComboBox, HorizontalBox, DatePickerPopup, TextEdit, TabWidget } from "std-widgets.slint";
 import { BackColor } from "color.slint";
 export { BackColor }
-export component Pop inherits Window {
+/*export component Pop inherits Window {
     height: 400px;
     width: 300px;
     background: BackColor.bc;
@@ -63,7 +63,7 @@ export component Pop inherits Window {
             clicked => {close()}
         }
     
-} 
+} */
 
 export component App inherits Window {
     callback add_to_text_area(string, string);
@@ -72,7 +72,7 @@ export component App inherits Window {
     property <bool> lwidgets-on:false;
     in-out property <float> op:1;
     width:900px;
-    height:800px;
+    height:700px;
     title: @tr("Google Search Helper");
     background: BackColor.bc;
     animate background{
@@ -106,6 +106,7 @@ export component App inherits Window {
                 Tab{
                     title: @tr("Main Converter Tab");
                     Rectangle {
+                        y:360px;
                         width:700px;
                         height: 30px;
                         Rectangle {
@@ -135,7 +136,7 @@ export component App inherits Window {
                                 }
                                 CheckBox {
                                     width: 80px;
-                                    y: 12px;
+                                    y: 10px;
                                     height: 30px;
                                     toggled => {add_to_text_area(textarea,"define:")}
                                 }
@@ -146,7 +147,7 @@ export component App inherits Window {
                                     width: 137px;
                                 }
                                 CheckBox {
-                                    y:12px;
+                                    y:10px;
                                     width: 80px;
                                     height: 30px;
                                     toggled => {add_to_text_area(textarea,"map:")}
@@ -155,10 +156,10 @@ export component App inherits Window {
                                     y:15px;
                                     font-size: 15px;
                                     text: "Search for stock information:";
-                                    width: 150px;
+                                    width: 192px;
                                 }
                                 CheckBox {
-                                    y:12px;
+                                    y:10px;
                                     width: 80px;
                                     height: 30px;
                                     toggled => {add_to_text_area(textarea,"stocks:")}
@@ -202,6 +203,7 @@ export component App inherits Window {
                                     visible: true;
                                     placeholder-text: "Your Generated Search Text";
                                     opacity: op;
+                                    
                                 }
                                 Button {
                                     icon: @image-url("../icons/copy.png");
@@ -209,7 +211,7 @@ export component App inherits Window {
                                     colorize-icon: true;
                                     height:50px;
                                     y: 1px;
-                                    clicked => {search.cut()}
+                                    clicked => {}
                                     opacity: op;
                                 }
                                 Button {
@@ -223,156 +225,346 @@ export component App inherits Window {
                             }
                             
                         }
-                    
-                        VerticalLayout {
+                        TabWidget{
                             width: 500px;
-                            y:50px;
-                            HorizontalLayout {
-                                Text {
-                                    font-size: 15px;
-                                    text: "Type of the search:";
-                                }
-                                filetype:=ComboBox {
-                                    opacity: op;
-                                    width: 100px;
-                                    y: -3px;
-                                    height: 30px;
-                                    model: ["Normal", "pdf", "png", "JPEG"];
-                                    selected => {add_to_text_area(textarea, "filetype:"+filetype.current-value)}
-                                }
-                            }
-                    
-                            
-                    
-                            HorizontalLayout {
-                                Text {
+                            x: 110px;
+                            y: 40px; 
+                            Tab{
+                                title: @tr("Main Properties");
+                                VerticalLayout {
+                                    width: 500px;
                                     y:20px;
-                                    font-size: 15px;
-                                    text: "Particular website:";
-                                    
-                                }
-                                Rectangle {
-                                    height: 20px;
-                                    width: 200px;
-                                    y:20px;
-                                    border-radius: 2px;
-                                    opacity: op;
-                                    site:= LineEdit {
-                                        width: parent.width;
-                                        font-size: 14px;
-                                        height: 30px;
-                                        text: "";
-                                        placeholder-text: "None";
-                                    }
-                                    CheckBox {
-                                        width: 50px;
-                                        height: 50px;
-                                        x:-30px;
-                                        toggled => {add_to_text_area(textarea, "site:"+site.text)}
-                                    }
-                                }
-                                
-                            }
-                    
-                            HorizontalLayout {
-                                Text {
-                                    y:40px;
-                                    font-size: 15px;
-                                    text: "Particular word in the title:";
-                                    
-                                }
-                                Rectangle {
-                                    height: 20px;
-                                    width: 200px;
-                                    y:40px;
-                                    border-radius: 2px;
-                                    opacity: op;
-                                    titleword:= LineEdit {
-                                        width: parent.width;
-                                        font-size: 14px;
-                                        height: 30px;
-                                        text: "";
-                                        placeholder-text: "None";
-                                    }
-                                    CheckBox {
-                                        width: 50px;
-                                        height: 50px;
-                                        x:-30px;
-                                        visible: true;
-                                        toggled => {add_to_text_area(textarea, "intitle:"+titleword.text)}
-                                    }
-                                }
-                            }
-                    
-                            HorizontalLayout {
-                                Text {
-                                    y:60px;
-                                    font-size: 15px;
-                                    text: "Particular word in the context:";
-                                }
-                                Rectangle {
-                                    height: 20px;
-                                    width: 200px;
-                                    y:60px;
-                                    border-radius: 2px;
-                                    opacity: op;
-                                    contextword:=LineEdit {
-                                        width: parent.width;
-                                        font-size: 14px;
-                                        height: 30px;
-                                        text: "";
-                                        placeholder-text: "None";
-                                    }
-                                    CheckBox {
-                                        width: 50px;
-                                        height: 50px;
-                                        x:-30px;
-                                        toggled => {add_to_text_area(textarea, "intext:"+contextword.text)}
-                                    }
-                                }
-                            }
-                            
-                            HorizontalLayout {
-                                Text {
-                                    y:90px;
-                                    font-size: 15px;
-                                    text: "Results found before date:";
-                                }
-                                Rectangle {
-                                    height: 20px;
-                                    width: 100px;
-                                    y:90px;
-                                    border-radius: 2px;
-                                    Button {
-                                        width: 100px;
-                                        height: 30px;
-                                        text: @tr("YYYY.MM.DD");
-                                        opacity: op;
-                                        clicked => {
-                                            date-picker.show();
+                                    HorizontalLayout {
+                                        Text {
+                                            font-size: 15px;
+                                            y: 0px;
+                                            text: "Type of the result:";
+                                        }
+                                        filetype:=ComboBox {
+                                            opacity: op;
+                                            width: 100px;
+                                            y: -3px;
+                                            height: 30px;
+                                            model: ["Normal", "PDF", "PNG", "JPEG", "XLS", "XLSX", "PPT", "PPTX", "DOC", "DOCX", "SVG", "TXT", "XML"];
+                                            selected => {add_to_text_area(textarea, "filetype: "+filetype.current-value)}
                                         }
                                     }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:10px;
+                                            font-size: 15px;
+                                            text: "Result without word:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:10px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            noword:=LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                height: 30px;
+                                                x:-50px;
+                                                text: "Add";
+                                                clicked => {add_to_text_area(textarea, "-"+noword.text)}
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:30px;
+                                            font-size: 15px;
+                                            text: "Result with word:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:30px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            withword:=LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                height: 30px;
+                                                x:-50px;
+                                                text: "Add";
+                                                clicked => {add_to_text_area(textarea, "\""+withword.text+"\"")}
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:50px;
+                                            font-size: 15px;
+                                            text: "Related website:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:50px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            related:= LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                text: "Add";
+                                                height: 30px;
+                                                x:-50px;
+                                                visible: true;
+                                                clicked => {add_to_text_area(textarea, "related:"+related.text)}
+                                            }
+                                        }
+                                    }
+                                    /*HorizontalLayout {
+                                        Text {
+                                            y:70px;
+                                            font-size: 15px;
+                                            text: "Social media:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:70px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            social_media:= LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                text: "Add";
+                                                height: 30px;
+                                                x:-50px;
+                                                visible: true;
+                                                clicked => {add_to_text_area(textarea, "@"+social-media.text)}
+                                            }
+                                        }
+                                    }*/
                                 }
                             }
-                    
-                            HorizontalLayout {
-                                Text {
-                                    y:110px;
-                                    font-size: 15px;
-                                    text: "Results found after date:";
+                            Tab{
+                                title: @tr("Particularity");
+                                VerticalLayout {
+                                    width: 500px;
+                                    y:20px;
+                                    HorizontalLayout {
+                                        Text {
+                                            y:0px;
+                                            font-size: 15px;
+                                            text: "Particular website:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:0px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            site:= LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                text: "Add";
+                                                height: 30px;
+                                                x:-50px;
+                                                visible: true;
+                                                clicked => {add_to_text_area(textarea, "site:"+site.text)}
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:20px;
+                                            font-size: 15px;
+                                            text: "Particular word in the title:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:20px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            titleword:= LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                height: 30px;
+                                                x:-50px;
+                                                text: "Add";
+                                                visible: true;
+                                                clicked => {add_to_text_area(textarea, "intitle:"+titleword.text)}
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:40px;
+                                            font-size: 15px;
+                                            text: "Particular word in the context:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:40px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            contextword:=LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                height: 30px;
+                                                x:-50px;
+                                                text: "Add";
+                                                clicked => {add_to_text_area(textarea, "intext:"+contextword.text)}
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        Text {
+                                            y:60px;
+                                            font-size: 15px;
+                                            text: "Particular word in the URL:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:60px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            urlword:=LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                height: 30px;
+                                                x:-50px;
+                                                text: "Add";
+                                                clicked => {add_to_text_area(textarea, "inurl:"+urlword.text)}
+                                            }
+                                        }
+                                    }
+                                    /*HorizontalLayout {
+                                        Text {
+                                            y:80px;
+                                            font-size: 15px;
+                                            text: "Particular website from Google News:";
+                                            
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 200px;
+                                            y:80px;
+                                            border-radius: 2px;
+                                            opacity: op;
+                                            source:= LineEdit {
+                                                width: parent.width;
+                                                font-size: 14px;
+                                                height: 30px;
+                                                text: "";
+                                                placeholder-text: "None";
+                                            }
+                                            Button {
+                                                width: 50px;
+                                                text: "Add";
+                                                height: 30px;
+                                                x:-50px;
+                                                visible: true;
+                                                clicked => {add_to_text_area(textarea, "source:"+source.text)}
+                                            }
+                                        }
+                                    }*/
+                                    
                                 }
-                                Rectangle {
-                                    height: 20px;
-                                    width: 100px;
-                                    y:110px;
-                                    border-radius: 2px;
-                                    Button {
-                                        width: 100px;
-                                        height: 30px;
-                                        text: @tr("YYYY.MM.DD");
-                                        opacity: op;
-                                        clicked => {
-                                            date-picker.show();
+                            }
+                            Tab{
+                                title: @tr("Dates");
+                                VerticalLayout {
+                                    width: 500px;
+                                    y:20px;
+                                    HorizontalLayout {
+                                        Text {
+                                            y: 0px;
+                                            font-size: 15px;
+                                            text: "Results found before date:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 100px;
+                                            y: 0px;
+                                            border-radius: 2px;
+                                            Button {
+                                                width: 120px;
+                                                height: 30px;
+                                                text: @tr("YYYY/DD/MM");
+                                                opacity: op;
+                                                clicked => {
+                                                    date-picker.show();
+                                                }
+                                            }
+                                        }
+                                    }
+                            
+                                    HorizontalLayout {
+                                        Text {
+                                            y:20px;
+                                            font-size: 15px;
+                                            text: "Results found after date:";
+                                        }
+                                        Rectangle {
+                                            height: 20px;
+                                            width: 100px;
+                                            y:20px;
+                                            border-radius: 2px;
+                                            Button {
+                                                width: 120px;
+                                                height: 30px;
+                                                text: @tr("YYYY/DD/MM");
+                                                opacity: op;
+                                                clicked => {
+                                                    date-picker.show();
+                                                }
+                                            }
                                         }
                                     }
                                 }

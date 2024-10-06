@@ -2,9 +2,9 @@ slint::include_modules!();
 
 
 fn main() -> Result<(), slint::PlatformError> {
-    let pop= Pop::new()?;
+    /*let pop= Pop::new()?;
     let weak= pop.as_weak();
-    pop.on_close(move || weak.unwrap().window().hide().unwrap());
+    pop.on_close(move || weak.unwrap().window().hide().unwrap());*/
     let app = App::new()?;
     let ui_handle = app.as_weak();
     
@@ -16,6 +16,10 @@ fn main() -> Result<(), slint::PlatformError> {
                 let result = format!("");
                 app.set_textarea(result.into());
             },
+            "site:"|"intext:"|"intitle:"|"filetype: Normal"|"inurl:"|"related:"|"source:"=>{
+                let result = format!("{}",existing_string);
+                app.set_textarea(result.into());
+            },
             _ => {
                 let result = format!("{} {}",existing_string, new_string);
                 app.set_textarea(result.into());
@@ -24,8 +28,8 @@ fn main() -> Result<(), slint::PlatformError> {
     });
     /*app.global::<BackColor>().on_change_style(|mut property , color|{
         property=color;
-    });*/
-    let _ = pop.run();
+    });
+    let _ = pop.run();*/
     app.run()
 }
 
