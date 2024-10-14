@@ -1,0 +1,6 @@
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\liblazy_static-09652e8a1fd2ebe9.rmeta: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\inline_lazy.rs
+
+E:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\lazy_static-09652e8a1fd2ebe9.d: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\inline_lazy.rs
+
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\lib.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\lazy_static-1.5.0\src\inline_lazy.rs:

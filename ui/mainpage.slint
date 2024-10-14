@@ -114,12 +114,12 @@ export component App inherits Window {
                             width: 700px;
                             Text {
                                 y:-50px;
-                                text: "Your Normal Search";
+                                text: @tr("Your Normal Search");
                                 font-size: 30px;
                             }
                             searchtext:=LineEdit {
                                 width: parent.width;
-                                placeholder-text: "Search Field";
+                                placeholder-text: @tr("Search Field");
                                 horizontal-alignment: center;
                                 text: "";
                                 opacity: op;
@@ -130,7 +130,7 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: "Search as definition:";
+                                    text: @tr("Search as definition:");
                                     width: 140px;
                                     horizontal-alignment: center;
                                 }
@@ -143,7 +143,7 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: "Search as location:";
+                                    text: @tr("Search as location:");
                                     width: 137px;
                                 }
                                 CheckBox {
@@ -155,7 +155,7 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: "Search for stock information:";
+                                    text: @tr("Search for stock information:");
                                     width: 192px;
                                 }
                                 CheckBox {
@@ -167,7 +167,7 @@ export component App inherits Window {
                             }
                                 Button {
                                     y:83px;
-                                    text: "ADD TO GENERATE FIELD";
+                                    text: @tr("ADD TO GENERATE FIELD");
                                     width: 200px;
                                     height: 50px;
                                     clicked => {add_to_text_area(textarea, searchtext.text)}
@@ -181,7 +181,7 @@ export component App inherits Window {
                             width: 500px;
                             height: 50px;
                             Text {
-                                text: "Your Search Generator";
+                                text: @tr("Your Search Generator");
                                 font-size: 30px;
                                 y:-60px;        
                             }
@@ -190,7 +190,7 @@ export component App inherits Window {
                                 Button {
                                     width: 100px;
                                     height: 50px;
-                                    text: "Clear";
+                                    text: @tr("Clear");
                                     clicked => {add_to_text_area(textarea, "/Clearsearch/")}
                                     opacity: op;
                                 }
@@ -201,7 +201,7 @@ export component App inherits Window {
                                     horizontal-alignment: TextHorizontalAlignment.center;
                                     text: textarea;
                                     visible: true;
-                                    placeholder-text: "Your Generated Search Text";
+                                    placeholder-text: @tr("Your Generated Search Text");
                                     opacity: op;
                                     
                                 }
@@ -238,7 +238,7 @@ export component App inherits Window {
                                         Text {
                                             font-size: 15px;
                                             y: 0px;
-                                            text: "Type of the result:";
+                                            text: @tr("Type of the result:");
                                         }
                                         filetype:=ComboBox {
                                             opacity: op;
@@ -253,7 +253,7 @@ export component App inherits Window {
                                         Text {
                                             y:10px;
                                             font-size: 15px;
-                                            text: "Result without word:";
+                                            text: @tr("Result without word:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -266,13 +266,13 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
                                                 height: 30px;
                                                 x:-50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 clicked => {add_to_text_area(textarea, "-"+noword.text)}
                                             }
                                         }
@@ -281,7 +281,7 @@ export component App inherits Window {
                                         Text {
                                             y:30px;
                                             font-size: 15px;
-                                            text: "Result with word:";
+                                            text: @tr("Result with word:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -294,13 +294,13 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
                                                 height: 30px;
                                                 x:-50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 clicked => {add_to_text_area(textarea, "\""+withword.text+"\"")}
                                             }
                                         }
@@ -309,7 +309,7 @@ export component App inherits Window {
                                         Text {
                                             y:50px;
                                             font-size: 15px;
-                                            text: "Related website:";
+                                            text: @tr("Related website:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -322,11 +322,11 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 height: 30px;
                                                 x:-50px;
                                                 visible: true;
@@ -334,11 +334,11 @@ export component App inherits Window {
                                             }
                                         }
                                     }
-                                    /*HorizontalLayout {
+                                    HorizontalLayout {
                                         Text {
                                             y:70px;
                                             font-size: 15px;
-                                            text: "Social media:";
+                                            text: @tr("Social media:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -351,18 +351,18 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 height: 30px;
                                                 x:-50px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "@"+social-media.text)}
                                             }
                                         }
-                                    }*/
+                                    }
                                 }
                             }
                             Tab{
@@ -374,7 +374,7 @@ export component App inherits Window {
                                         Text {
                                             y:0px;
                                             font-size: 15px;
-                                            text: "Particular website:";
+                                            text: @tr("Particular website:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -387,11 +387,11 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 height: 30px;
                                                 x:-50px;
                                                 visible: true;
@@ -403,7 +403,7 @@ export component App inherits Window {
                                         Text {
                                             y:20px;
                                             font-size: 15px;
-                                            text: "Particular word in the title:";
+                                            text: @tr("Particular word in the title:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -416,13 +416,13 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
                                                 height: 30px;
                                                 x:-50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "intitle:"+titleword.text)}
                                             }
@@ -432,7 +432,7 @@ export component App inherits Window {
                                         Text {
                                             y:40px;
                                             font-size: 15px;
-                                            text: "Particular word in the context:";
+                                            text: @tr("Particular word in the context:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -445,13 +445,13 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
                                                 height: 30px;
                                                 x:-50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 clicked => {add_to_text_area(textarea, "intext:"+contextword.text)}
                                             }
                                         }
@@ -460,7 +460,7 @@ export component App inherits Window {
                                         Text {
                                             y:60px;
                                             font-size: 15px;
-                                            text: "Particular word in the URL:";
+                                            text: @tr("Particular word in the URL:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -473,22 +473,22 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
                                                 height: 30px;
                                                 x:-50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 clicked => {add_to_text_area(textarea, "inurl:"+urlword.text)}
                                             }
                                         }
                                     }
-                                    /*HorizontalLayout {
+                                    HorizontalLayout {
                                         Text {
                                             y:80px;
                                             font-size: 15px;
-                                            text: "Particular website from Google News:";
+                                            text: @tr("Particular website from Google News:");
                                             
                                         }
                                         Rectangle {
@@ -502,18 +502,18 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: "None";
+                                                placeholder-text: @tr("None");
                                             }
                                             Button {
                                                 width: 50px;
-                                                text: "Add";
+                                                text: @tr("Add");
                                                 height: 30px;
                                                 x:-50px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "source:"+source.text)}
                                             }
                                         }
-                                    }*/
+                                    }
                                     
                                 }
                             }
@@ -526,7 +526,7 @@ export component App inherits Window {
                                         Text {
                                             y: 0px;
                                             font-size: 15px;
-                                            text: "Results found before date:";
+                                            text: @tr("Results found before date:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -549,7 +549,7 @@ export component App inherits Window {
                                         Text {
                                             y:20px;
                                             font-size: 15px;
-                                            text: "Results found after date:";
+                                            text: @tr("Results found after date:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -585,13 +585,13 @@ export component App inherits Window {
                         }
                         HorizontalLayout {
                             value_u:=LineEdit {
-                                placeholder-text: "Value";
+                                placeholder-text: @tr("Value");
                                 width: 200px;
                                 height: 30px;
                                 text: "";
                             }
                             unit1:= LineEdit {
-                                placeholder-text: "Unit";
+                                placeholder-text: @tr("Unit");
                                 width: 100px;
                                 height: 30px;
                                 text: "";
@@ -612,7 +612,7 @@ export component App inherits Window {
                             height: 50px;
                         }
                         unit2:=LineEdit {
-                            placeholder-text: "Unit";
+                            placeholder-text: @tr("Unit");
                             width: 100px;
                             height: 30px;
                             text: "";
@@ -631,7 +631,7 @@ export component App inherits Window {
                         width: 500px;
                         height: 50px;
                         Text {
-                            text: "Your Search Generator";
+                            text: @tr("Your Search Generator");
                             font-size: 30px;
                             y:-60px;        
                         }
@@ -640,7 +640,7 @@ export component App inherits Window {
                             Button {
                                 width: 100px;
                                 height: 50px;
-                                text: "Clear";
+                                text: @tr("Clear");
                                 clicked => {add_to_text_area(textarea, "/Clearsearch/")}
                                 opacity: op;
                             }
@@ -651,7 +651,7 @@ export component App inherits Window {
                                 horizontal-alignment: TextHorizontalAlignment.center;
                                 text: textarea;
                                 visible: true;
-                                placeholder-text: "Your Generated Search Text";
+                                placeholder-text: @tr("Your Generated Search Text");
                                 opacity: op;
                             }
                             Button {
@@ -683,7 +683,7 @@ export component App inherits Window {
                 VerticalLayout {
                     width: 200px;
                     Text {
-                        text: "Current style:";
+                        text: @tr("Current style:");
                         font-size: 30px;
                         width: 400px;
                         height: 50px;
@@ -697,28 +697,28 @@ export component App inherits Window {
                     dark:= Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: DARK";
+                        text: @tr("Set style: DARK");
                         clicked => {BackColor.dark_mode()}
                         enabled: dwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: BLUE";
+                        text: @tr("Set style: BLUE");
                         clicked => {BackColor.dark_mode();BackColor.bc=Palette.selection-background}
                         enabled: dwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: MINT";
+                        text: @tr("Set style: MINT");
                         clicked => {BackColor.dark_mode();BackColor.bc=#00aca2}
                         enabled: dwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: STRAWBERRY";
+                        text: @tr("Set style: STRAWBERRY");
                         clicked => {BackColor.dark_mode();BackColor.bc=#cf505b}
                         enabled: dwidgets-on;
                     }
@@ -734,28 +734,28 @@ export component App inherits Window {
                     light:= Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: LIGHT";
+                        text: @tr("Set style: LIGHT");
                         clicked => {BackColor.light_mode()}
                         enabled: lwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: BLUE";
+                        text: @tr("Set style: BLUE");
                         clicked => {BackColor.light_mode();BackColor.bc=Palette.selection-background}
                         enabled: lwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: MINT";
+                        text: @tr("Set style: MINT");
                         clicked => {BackColor.light_mode();BackColor.bc=#00aca2}
                         enabled: lwidgets-on;
                     }
                     Button {
                         width: 180px;
                         height: 40px;
-                        text: "Set style: STRAWBERRY";
+                        text: @tr("Set style: STRAWBERRY");
                         clicked => {BackColor.light_mode();BackColor.bc=#cf505b}
                         enabled: lwidgets-on;
                     }

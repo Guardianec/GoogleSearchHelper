@@ -1,5 +1,5 @@
-cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\color.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\sidebar.slint
+cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui\color.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\ui/mainpage.slint
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy.png
 cargo:rerun-if-changed=E:\Документи\GitHub\GoogleSearchHelper\icons\copy-link.svg

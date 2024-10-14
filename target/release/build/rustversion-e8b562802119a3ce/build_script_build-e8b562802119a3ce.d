@@ -1,0 +1,6 @@
+E:\Документи\GitHub\GoogleSearchHelper\target\release\build\rustversion-e8b562802119a3ce\build_script_build-e8b562802119a3ce.exe: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build/build.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build\rustc.rs
+
+E:\Документи\GitHub\GoogleSearchHelper\target\release\build\rustversion-e8b562802119a3ce\build_script_build-e8b562802119a3ce.d: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build/build.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build\rustc.rs
+
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build/build.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\rustversion-1.0.17\build\rustc.rs:

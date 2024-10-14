@@ -1,7 +1,9 @@
+#![windows_subsystem = "windows"]
 slint::include_modules!();
 
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen(start))]
 
-fn main() -> Result<(), slint::PlatformError> {
+pub fn main() -> Result<(), slint::PlatformError> {
     /*let pop= Pop::new()?;
     let weak= pop.as_weak();
     pop.on_close(move || weak.unwrap().window().hide().unwrap());*/
