@@ -104,7 +104,7 @@ export component App inherits Window {
         if(sidebar.current-item == 0) : Window{
             TabWidget {
                 Tab{
-                    title: @tr("Main Converter Tab");
+                    title: @tr("Основна вкладка конвертації");
                     Rectangle {
                         y:360px;
                         width:700px;
@@ -114,12 +114,12 @@ export component App inherits Window {
                             width: 700px;
                             Text {
                                 y:-50px;
-                                text: @tr("Your Normal Search");
+                                text: @tr("Ваш пошуковий запит");
                                 font-size: 30px;
                             }
                             searchtext:=LineEdit {
                                 width: parent.width;
-                                placeholder-text: @tr("Search Field");
+                                placeholder-text: @tr("Поле пошуку");
                                 horizontal-alignment: center;
                                 text: "";
                                 opacity: op;
@@ -130,7 +130,7 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: @tr("Search as definition:");
+                                    text: @tr("Шукати визначення");
                                     width: 140px;
                                     horizontal-alignment: center;
                                 }
@@ -143,8 +143,8 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: @tr("Search as location:");
-                                    width: 137px;
+                                    text: @tr("Шукати місце");
+                                    width: 100px;
                                 }
                                 CheckBox {
                                     y:10px;
@@ -155,8 +155,8 @@ export component App inherits Window {
                                 Text {
                                     y:15px;
                                     font-size: 15px;
-                                    text: @tr("Search for stock information:");
-                                    width: 192px;
+                                    text: @tr("Шукати інформацію про акції");
+                                    width: 210px;
                                 }
                                 CheckBox {
                                     y:10px;
@@ -167,8 +167,8 @@ export component App inherits Window {
                             }
                                 Button {
                                     y:83px;
-                                    text: @tr("ADD TO GENERATE FIELD");
-                                    width: 200px;
+                                    text: @tr("ДОДАТИ ДО ПОЛЯ ГЕНЕРАЦІЇ");
+                                    width: 210px;
                                     height: 50px;
                                     clicked => {add_to_text_area(textarea, searchtext.text)}
                                     opacity: op;
@@ -181,7 +181,7 @@ export component App inherits Window {
                             width: 500px;
                             height: 50px;
                             Text {
-                                text: @tr("Your Search Generator");
+                                text: @tr("Ваше поле генерації");
                                 font-size: 30px;
                                 y:-60px;        
                             }
@@ -190,7 +190,7 @@ export component App inherits Window {
                                 Button {
                                     width: 100px;
                                     height: 50px;
-                                    text: @tr("Clear");
+                                    text: @tr("ОЧИСТИТИ");
                                     clicked => {add_to_text_area(textarea, "/Clearsearch/")}
                                     opacity: op;
                                 }
@@ -201,11 +201,11 @@ export component App inherits Window {
                                     horizontal-alignment: TextHorizontalAlignment.center;
                                     text: textarea;
                                     visible: true;
-                                    placeholder-text: @tr("Your Generated Search Text");
+                                    placeholder-text: @tr("Ваш згенерований запит");
                                     opacity: op;
                                     
                                 }
-                                Button {
+                                /*Button {
                                     icon: @image-url("../icons/copy.png");
                                     width: 50px;
                                     colorize-icon: true;
@@ -221,7 +221,7 @@ export component App inherits Window {
                                     height:50px;
                                     y: 1px;
                                     opacity: op;
-                                }
+                                }*/
                             }
                             
                         }
@@ -230,7 +230,7 @@ export component App inherits Window {
                             x: 110px;
                             y: 40px; 
                             Tab{
-                                title: @tr("Main Properties");
+                                title: @tr("Основні налаштування");
                                 VerticalLayout {
                                     width: 500px;
                                     y:20px;
@@ -238,7 +238,7 @@ export component App inherits Window {
                                         Text {
                                             font-size: 15px;
                                             y: 0px;
-                                            text: @tr("Type of the result:");
+                                            text: @tr("Тип результату (файл)");
                                         }
                                         filetype:=ComboBox {
                                             opacity: op;
@@ -253,7 +253,7 @@ export component App inherits Window {
                                         Text {
                                             y:10px;
                                             font-size: 15px;
-                                            text: @tr("Result without word:");
+                                            text: @tr("Результат без слова:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -266,13 +266,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
                                                 height: 30px;
-                                                x:-50px;
-                                                text: @tr("Add");
+                                                x:-68px;
+                                                text: @tr("Додати");
                                                 clicked => {add_to_text_area(textarea, "-"+noword.text)}
                                             }
                                         }
@@ -281,7 +280,7 @@ export component App inherits Window {
                                         Text {
                                             y:30px;
                                             font-size: 15px;
-                                            text: @tr("Result with word:");
+                                            text: @tr("Результат зі словом:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -294,13 +293,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
                                                 height: 30px;
-                                                x:-50px;
-                                                text: @tr("Add");
+                                                x:-68px;
+                                                text: @tr("Додати");
                                                 clicked => {add_to_text_area(textarea, "\""+withword.text+"\"")}
                                             }
                                         }
@@ -309,7 +307,7 @@ export component App inherits Window {
                                         Text {
                                             y:50px;
                                             font-size: 15px;
-                                            text: @tr("Related website:");
+                                            text: @tr("Пов'язане з сайтом:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -322,13 +320,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
-                                                text: @tr("Add");
+                                                text: @tr("Додати");
                                                 height: 30px;
-                                                x:-50px;
+                                                x:-68px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "related:"+related.text)}
                                             }
@@ -338,7 +335,7 @@ export component App inherits Window {
                                         Text {
                                             y:70px;
                                             font-size: 15px;
-                                            text: @tr("Social media:");
+                                            text: @tr("Соціальна мережа:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -351,13 +348,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
-                                                text: @tr("Add");
+                                                text: @tr("Додати");
                                                 height: 30px;
-                                                x:-50px;
+                                                x:-68px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "@"+social-media.text)}
                                             }
@@ -366,7 +362,7 @@ export component App inherits Window {
                                 }
                             }
                             Tab{
-                                title: @tr("Particularity");
+                                title: @tr("Підвищенна точність");
                                 VerticalLayout {
                                     width: 500px;
                                     y:20px;
@@ -374,7 +370,7 @@ export component App inherits Window {
                                         Text {
                                             y:0px;
                                             font-size: 15px;
-                                            text: @tr("Particular website:");
+                                            text: @tr("Конкретний сайт:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -387,13 +383,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
-                                                text: @tr("Add");
+                                                text: @tr("Додати");
                                                 height: 30px;
-                                                x:-50px;
+                                                x:-68px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "site:"+site.text)}
                                             }
@@ -403,7 +398,7 @@ export component App inherits Window {
                                         Text {
                                             y:20px;
                                             font-size: 15px;
-                                            text: @tr("Particular word in the title:");
+                                            text: @tr("Конкретне слово у заголовку:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -416,13 +411,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
                                                 height: 30px;
-                                                x:-50px;
-                                                text: @tr("Add");
+                                                x:-68px;
+                                                text: @tr("Додати");
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "intitle:"+titleword.text)}
                                             }
@@ -432,7 +426,7 @@ export component App inherits Window {
                                         Text {
                                             y:40px;
                                             font-size: 15px;
-                                            text: @tr("Particular word in the context:");
+                                            text: @tr("Конкретне слово в контексті:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -445,13 +439,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
                                                 height: 30px;
-                                                x:-50px;
-                                                text: @tr("Add");
+                                                x:-68px;
+                                                text: @tr("Додати");
                                                 clicked => {add_to_text_area(textarea, "intext:"+contextword.text)}
                                             }
                                         }
@@ -460,7 +453,7 @@ export component App inherits Window {
                                         Text {
                                             y:60px;
                                             font-size: 15px;
-                                            text: @tr("Particular word in the URL:");
+                                            text: @tr("Конкретне слово у посиланні:");
                                         }
                                         Rectangle {
                                             height: 20px;
@@ -473,13 +466,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
                                                 height: 30px;
-                                                x:-50px;
-                                                text: @tr("Add");
+                                                x:-68px;
+                                                text: @tr("Додати");
                                                 clicked => {add_to_text_area(textarea, "inurl:"+urlword.text)}
                                             }
                                         }
@@ -488,7 +480,7 @@ export component App inherits Window {
                                         Text {
                                             y:80px;
                                             font-size: 15px;
-                                            text: @tr("Particular website from Google News:");
+                                            text: @tr("Конкретний сайт з Google News:");
                                             
                                         }
                                         Rectangle {
@@ -502,13 +494,12 @@ export component App inherits Window {
                                                 font-size: 14px;
                                                 height: 30px;
                                                 text: "";
-                                                placeholder-text: @tr("None");
+                                                placeholder-text: @tr("Пусто");
                                             }
                                             Button {
-                                                width: 50px;
-                                                text: @tr("Add");
+                                                text: @tr("Додати");
                                                 height: 30px;
-                                                x:-50px;
+                                                x:-68px;
                                                 visible: true;
                                                 clicked => {add_to_text_area(textarea, "source:"+source.text)}
                                             }
@@ -517,7 +508,7 @@ export component App inherits Window {
                                     
                                 }
                             }
-                            Tab{
+                            /*Tab{
                                 title: @tr("Dates");
                                 VerticalLayout {
                                     width: 500px;
@@ -568,30 +559,30 @@ export component App inherits Window {
                                         }
                                     }
                                 }
-                            }
+                            }*/
                         }
                     }
                 }
                 Tab{
-                    title: @tr("Unit Converter Tab");
+                    title: @tr("Вкладка конвертації одиниць");
                     Rectangle {
                     y:200px;
                     VerticalLayout {
                         x:20px;
                         Text {
-                            text: @tr("Enter value and unit");
-                            font-size: 30px;
+                            text: @tr("Введіть значення і одиницю");
+                            font-size: 28px;
                             height: 50px;
                         }
                         HorizontalLayout {
                             value_u:=LineEdit {
-                                placeholder-text: @tr("Value");
+                                placeholder-text: @tr("Значення");
                                 width: 200px;
                                 height: 30px;
                                 text: "";
                             }
                             unit1:= LineEdit {
-                                placeholder-text: @tr("Unit");
+                                placeholder-text: @tr("Одиниця");
                                 width: 100px;
                                 height: 30px;
                                 text: "";
@@ -607,19 +598,19 @@ export component App inherits Window {
                     VerticalLayout {
                         x:420px;
                         Text {
-                            text: @tr("Enter new unit");
-                            font-size: 30px;
+                            text: @tr("Введіть нову одиницю");
+                            font-size: 28px;
                             height: 50px;
                         }
                         unit2:=LineEdit {
-                            placeholder-text: @tr("Unit");
+                            placeholder-text: @tr("Одиниця");
                             width: 100px;
                             height: 30px;
                             text: "";
                         }
                     }
                     Button {
-                        text: @tr("Generate");
+                        text: @tr("ЗГЕНЕРУВАТИ");
                         y:100px;
                         width: 200px;
                         height: 30px;
@@ -631,7 +622,7 @@ export component App inherits Window {
                         width: 500px;
                         height: 50px;
                         Text {
-                            text: @tr("Your Search Generator");
+                            text: @tr("Ваше поле генерації");
                             font-size: 30px;
                             y:-60px;        
                         }
@@ -640,7 +631,7 @@ export component App inherits Window {
                             Button {
                                 width: 100px;
                                 height: 50px;
-                                text: @tr("Clear");
+                                text: @tr("ОЧИСТИТИ");
                                 clicked => {add_to_text_area(textarea, "/Clearsearch/")}
                                 opacity: op;
                             }
@@ -651,10 +642,10 @@ export component App inherits Window {
                                 horizontal-alignment: TextHorizontalAlignment.center;
                                 text: textarea;
                                 visible: true;
-                                placeholder-text: @tr("Your Generated Search Text");
+                                placeholder-text: @tr("Ваш згенерований запит");
                                 opacity: op;
                             }
-                            Button {
+                            /*Button {
                                 icon: @image-url("../icons/copy.png");
                                 width: 50px;
                                 colorize-icon: true;
@@ -670,7 +661,7 @@ export component App inherits Window {
                                 height:50px;
                                 y: 1px;
                                 opacity: op;
-                            }
+                            }*/
                         }
                         
                     }}
