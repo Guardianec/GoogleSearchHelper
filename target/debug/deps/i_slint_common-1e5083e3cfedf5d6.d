@@ -1,0 +1,10 @@
+D:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\libi_slint_common-1e5083e3cfedf5d6.rmeta: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\builtin_structs.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\enums.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\key_codes.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\sharedfontdb.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\README.md
+
+D:\Документи\GitHub\GoogleSearchHelper\target\debug\deps\i_slint_common-1e5083e3cfedf5d6.d: C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\builtin_structs.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\enums.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\key_codes.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\sharedfontdb.rs C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\README.md
+
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\lib.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\builtin_structs.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\enums.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\key_codes.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\sharedfontdb.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-6f17d22bba15001f\i-slint-common-1.8.0\README.md:
